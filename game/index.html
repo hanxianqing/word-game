@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Market — the word game where letters are stocks</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <!-- Title screen -->
+  <section id="screen-title" class="screen">
+    <div class="logo">LETTER<br>MARKET</div>
+    <p class="tagline">The word game where <b>letters are stocks</b>.</p>
+    <p class="pitch">Build words from your rack. Every letter you play gets <b>sold</b> — its price
+      crashes. Every letter you leave alone gets <b>scarcer</b> — its price climbs.
+      Buy low, spell high, and beat the market before the bell.</p>
+    <div class="ticker-demo" aria-hidden="true">
+      <span class="tick up">E ▲ $9</span><span class="tick down">A ▼ $2</span>
+      <span class="tick hot">★ HOT: T ×2</span><span class="tick up">R ▲ $7</span>
+      <span class="tick down">S ▼ $3</span>
+    </div>
+    <div class="menu-buttons">
+      <button id="btn-play" class="btn primary">▶ Play — 90 seconds</button>
+      <button id="btn-howto" class="btn">How to play</button>
+    </div>
+    <p class="goal-line">Goal: score <b>120</b> before the closing bell to beat the market.</p>
+  </section>
+
+  <!-- How to play -->
+  <section id="screen-howto" class="screen hidden">
+    <h1>How to play</h1>
+    <ol class="rules">
+      <li><b>Build a word.</b> Click letter tiles (or type on your keyboard) to spell a word of
+        3 or more letters, then press <b>Enter</b> or <b>Submit</b>.</li>
+      <li><b>Letters are stocks.</b> Each tile shows its price. Your word scores the
+        <b>sum of its letters' prices</b>.</li>
+      <li><b>Playing a letter sells it.</b> Its price crashes after you use it — so a word
+        played twice pays less the second time.</li>
+      <li><b>Waiting pays.</b> Letters you don't use get scarcer: their price climbs by $1
+        after every word you play.</li>
+      <li><b>Hot letter.</b> Every 20 seconds one letter goes <span class="hot-text">★ HOT</span>:
+        worth double for 10 seconds. Chase it.</li>
+      <li><b>Beat the market.</b> Score <b>120 points in 90 seconds</b>. The rack always
+        contains at least one real word — a bad rack is never the excuse.</li>
+    </ol>
+    <div class="controls">
+      <span><kbd>Click</kbd> / <kbd>A–Z</kbd> pick letters</span>
+      <span><kbd>Enter</kbd> submit word</span>
+      <span><kbd>Backspace</kbd> take a letter back</span>
+      <span><kbd>Esc</kbd> clear the word</span>
+    </div>
+    <div class="menu-buttons">
+      <button id="btn-howto-play" class="btn primary">▶ Play now</button>
+      <button id="btn-howto-back" class="btn">← Back to title</button>
+    </div>
+  </section>
+
+  <!-- Game screen -->
+  <section id="screen-game" class="screen hidden">
+    <header class="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">TARGET</span><span class="hud-value">120</span></div>
+      <div class="hud-box"><span class="hud-label">TIME</span><span id="hud-time" class="hud-value">90</span></div>
+      <div class="hud-box wide"><span class="hud-label">WORDS</span><span id="hud-words" class="hud-value">0</span></div>
+    </header>
+    <div id="timebar"><div id="timebar-fill"></div></div>
+    <div id="ticker" class="ticker">The market is open. Spell something!</div>
+    <div id="tray" class="tray" aria-label="Your word"></div>
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+    <div id="rack" class="rack" aria-label="Letter rack"></div>
+    <div class="game-buttons">
+      <button id="btn-submit" class="btn primary">Submit word ⏎</button>
+      <button id="btn-clear" class="btn">Clear ⌫</button>
+      <button id="btn-shuffle" class="btn">Shuffle rack</button>
+      <button id="btn-quit" class="btn">Quit</button>
+    </div>
+    <div id="history" class="history"></div>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-end" class="screen hidden">
+    <h1 id="end-title">You beat the market!</h1>
+    <p id="end-line" class="end-line"></p>
+    <div class="end-stats">
+      <div class="stat"><span class="stat-label">Final score</span><span id="end-score" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Words played</span><span id="end-words" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">Best word</span><span id="end-best" class="stat-value">—</span></div>
+      <div class="stat"><span class="stat-label">Best price</span><span id="end-bestprice" class="stat-value">—</span></div>
+    </div>
+    <div id="end-history" class="history"></div>
+    <div class="menu-buttons">
+      <button id="btn-again" class="btn primary">↻ Play again</button>
+      <button id="btn-end-title" class="btn">← Title screen</button>
+    </div>
+  </section>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
